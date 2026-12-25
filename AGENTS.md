@@ -28,7 +28,6 @@ Work through these phases in order. Do not jump ahead to a later phase.
 
 - We are in the optimize phase (4): improve performance, footprint and startup time without changing API behaviour; measure before and after each change
 - Exception: the single-owner strip (organizations, teams, collaborators, per-user permissions, anonymous and password access) may remove or change API behaviour
-- Work directly on `main`. Do not open pull requests for now
 
 ## Conventions
 
