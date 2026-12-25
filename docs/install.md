@@ -144,8 +144,17 @@ $sd = (sc.exe sdshow irudd-vcs | Where-Object { $_ }) -join ''
 sc.exe sdset irudd-vcs ($sd -replace '^(D:)', "`$1(A;;RPWPLCLORC;;;$me)")
 ```
 
-To update the binary, stop the service and wait for its process to exit before you copy. The
-process keeps the file locked for a moment after the service reports that it stopped:
+To update the binary, run the bundled reinstall script from the repository root. It builds
+a staged binary with `bindata` and a semantic version, verifies `--version`, backs up the
+existing binary to `gitea.exe.bak`, restarts the service, checks `/api/v1/version`, and rolls
+back automatically if the health check fails:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/reinstall-windows.ps1
+```
+
+Pass `-DryRun` to verify the build, version tag, and service preflight without stopping the
+service. Or perform the swap manually:
 
 ```powershell
 $id = (Get-CimInstance Win32_Service -Filter "Name='irudd-vcs'").ProcessId
